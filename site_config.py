@@ -1,0 +1,10 @@
+# Website branding: edit these values in Python, then commit and redeploy on Render.
+SITE_NAME = "DHARMU YT LIVE BOT"
+HEADER_TEXT = "DHARMU YT LIVE BOT"
+SUBTITLE = "Your personal YouTube live streaming control panel"
+SITE_DESCRIPTION = "Manage your videos, playlist, stream settings and API connection from one place."
+DASHBOARD_TITLE = "Live Control Dashboard"
+UPLOAD_TITLE = "Upload Videos"
+PLAYLIST_TITLE = "Your Streaming Playlist"
+YOUTUBE_SETTINGS_TITLE = "YouTube Stream Settings"
+FOOTER_TEXT = "Powered by DHARMU · Keep all credentials private."

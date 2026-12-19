@@ -1,0 +1,33 @@
+services:
+  - type: worker
+    name: dharmu-youtube-live-bot
+    runtime: docker
+    region: singapore
+    plan: 1c-2g
+    dockerfilePath: ./Dockerfile
+    autoDeploy: true
+    envVars:
+      - key: BOT_TOKEN
+        sync: false
+      - key: ADMIN_ID
+        sync: false
+      - key: TELEGRAM_API_ID
+        sync: false
+      - key: TELEGRAM_API_HASH
+        sync: false
+      - key: LOCAL_BOT_API
+        value: "1"
+      - key: DATA_DIR
+        value: /var/data
+      - key: TELEGRAM_API_BASE_URL
+        value: http://127.0.0.1:8081/bot
+      - key: TELEGRAM_FILE_BASE_URL
+        value: http://127.0.0.1:8081/file/bot
+      - key: YOUTUBE_CREDENTIALS_FILE
+        value: /etc/secrets/credentials.json
+      - key: YOUTUBE_TOKEN_FILE
+        value: /etc/secrets/youtube_token.json
+    disk:
+      name: dharmu-live-data
+      mountPath: /var/data
+      sizeGB: 5

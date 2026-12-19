@@ -1,0 +1,18 @@
+DHARMU YT LIVE WEBSITE PANEL
+
+1. Extract this ZIP and push the CONTENTS of this folder to a private GitHub repository.
+2. Render free Web Service: connect the repository and select Docker runtime. If using Blueprint, rename render-web.yaml to render.yaml (do not keep the old worker render.yaml).
+3. Environment variables:
+   WEB_ADMIN_USER=admin
+   WEB_ADMIN_PASSWORD=<create a strong unique password>
+   WEB_SECRET=<long random secret; Render can generate this>
+   DATA_DIR=/var/data
+4. Deploy. Open the Render URL and log in.
+5. Add video files, save the YouTube Stream Key, then Start Live. Confirm preview and Go Live in YouTube Studio.
+
+IMPORTANT:
+- Free Render web services sleep when idle and have ephemeral filesystem; this is NOT reliable 24/7 streaming and uploaded videos/settings can be lost on restart/redeploy.
+- Render free plan may impose request/body/time/storage limits; a 2GB upload is not guaranteed. For reliable 2GB uploads and persistent playlist storage, use a host with persistent disk and sufficient upload limits (typically paid).
+- This web panel uses manual YouTube RTMP stream key mode. Title/description/tags fields are saved locally only; set actual YouTube metadata in YouTube Studio. Thumbnail is not currently managed by this panel.
+- Only one worker process is configured because multiple Gunicorn workers would conflict over FFmpeg state. Keep admin credentials and Stream Key private.
+- The original Telegram bot.py had a hardcoded token fallback. This website does not need BOT_TOKEN and does not start the Telegram bot.
